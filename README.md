@@ -23,60 +23,6 @@ I'm a B.Tech ECE student at **SRM Institute of Science and Technology, Chennai**
 <br/>
 
 ```text
-~ ❯ ls chips/
-```
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**SiliconSeed**
-<br/><sub>`TRNG · ASIC · OpenLane`</sub>
-
-Health-monitored ring-oscillator TRNG and process monitor. Four ROs, a two-flop synchronizer, a NIST SP 800-90B-style repetition-count monitor, a von Neumann corrector and an 8N1 UART. Taken RTL to GDSII on SCL 0.8 µm, closed timing at both corners, and passed KLayout DRC and LVS inside a 2 mm × 2 mm padframe for the eChipHub–NIELIT–SCL MPW shuttle.
-
-</td>
-<td width="33%" valign="top">
-
-**32-bit Full-Custom ALU**
-<br/><sub>`Virtuoso · Spectre · 180 nm`</sub>
-
-Built bottom-up from 1 to 32 bits with CLA addition, subtraction, logic arrays and transmission-gate decoders at 1.8 V. DRC/LVS-clean layouts using common-centroid routing and matched bit-slice pitch. Quantus PEX showed about 18% extra delay on the critical carry path after layout.
-
-</td>
-<td width="33%" valign="top">
-
-**Standard-Cell Library**
-<br/><sub>`Virtuoso · DRC/LVS/PEX · 180 nm`</sub>
-
-CMOS gates, master-slave D flip-flop, loadable registers, an 8-bit counter and a 4-bit CLA. Each cell goes through schematic, layout, DRC, LVS and PEX to a clean GDSII, with pre- and post-layout transients comparing RC effects on delay and setup/hold.
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-```text
-~ ❯ flow --show
-```
-
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1e1e2e','primaryTextColor':'#cdd6f4','primaryBorderColor':'#cba6f7','lineColor':'#6c7086','fontFamily':'monospace'}}}%%
-flowchart LR
-    A[Verilog RTL] --> B[Yosys synthesis]
-    B --> C[Floorplan]
-    C --> D[Placement]
-    D --> E[CTS]
-    E --> F[Routing]
-    F --> G[STA]
-    G --> H[DRC / LVS]
-    H --> I[(GDSII)]
-```
-
-<br/>
-
-```text
 ~ ❯ toolchain --list
 ```
 
