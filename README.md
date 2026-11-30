@@ -20,6 +20,66 @@
 
 I'm a B.Tech ECE student at **SRM Institute of Science and Technology, Chennai** (class of 2028). I like the part of engineering where Verilog becomes silicon: taking a design through synthesis, floorplan, placement, clock tree, routing and sign-off until the GDSII is clean. I work with open-source flows (Yosys, OpenLane, OpenROAD, Magic, KLayout) and with full-custom transistor-level design in Cadence Virtuoso, and I do it all on Linux.
 
+<p align="center">
+  <img src="assets/jetson-thor.jpg" width="62%" alt="NVIDIA Jetson Thor module"/>
+  <br/>
+  <sub>edge AI silicon I want to design for: NVIDIA Jetson Thor module</sub>
+</p>
+
+<br/>
+
+```text
+~ ❯ ls chips/
+```
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**SiliconSeed**
+<br/><sub>`TRNG · ASIC · OpenLane`</sub>
+
+Health-monitored ring-oscillator TRNG and process monitor. Four ROs, a two-flop synchronizer, a NIST SP 800-90B-style repetition-count monitor, a von Neumann corrector and an 8N1 UART. Taken RTL to GDSII on SCL 0.8 µm, closed timing at both corners, and passed KLayout DRC and LVS inside a 2 mm × 2 mm padframe for the eChipHub–NIELIT–SCL MPW shuttle.
+
+</td>
+<td width="33%" valign="top">
+
+**32-bit Full-Custom ALU**
+<br/><sub>`Virtuoso · Spectre · 180 nm`</sub>
+
+Built bottom-up from 1 to 32 bits with CLA addition, subtraction, logic arrays and transmission-gate decoders at 1.8 V. DRC/LVS-clean layouts using common-centroid routing and matched bit-slice pitch. Quantus PEX showed about 18% extra delay on the critical carry path after layout.
+
+</td>
+<td width="33%" valign="top">
+
+**Standard-Cell Library**
+<br/><sub>`Virtuoso · DRC/LVS/PEX · 180 nm`</sub>
+
+CMOS gates, master-slave D flip-flop, loadable registers, an 8-bit counter and a 4-bit CLA. Each cell goes through schematic, layout, DRC, LVS and PEX to a clean GDSII, with pre- and post-layout transients comparing RC effects on delay and setup/hold.
+
+</td>
+</tr>
+</table>
+
+<br/>
+
+```text
+~ ❯ flow --show
+```
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1e1e2e','primaryTextColor':'#cdd6f4','primaryBorderColor':'#cba6f7','lineColor':'#6c7086','fontFamily':'monospace'}}}%%
+flowchart LR
+    A[Verilog RTL] --> B[Yosys synthesis]
+    B --> C[Floorplan]
+    C --> D[Placement]
+    D --> E[CTS]
+    E --> F[Routing]
+    F --> G[STA]
+    G --> H[DRC / LVS]
+    H --> I[(GDSII)]
+```
+
 <br/>
 
 ```text
@@ -34,9 +94,35 @@ I'm a B.Tech ECE student at **SRM Institute of Science and Technology, Chennai**
 | **Linux and scripting** | Linux internals · Bash · Make · Git · Python · C |
 | **Embedded** | PIC16 (Embedded C, MPLAB X) · TinyML · BLE |
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=linux,ubuntu,arch,bash,vim,git,c,py&theme=dark" alt="linux stack"/>
-</p>
+<br/>
+
+```text
+~ ❯ fastfetch --linux
+```
+
+<table>
+<tr>
+<td width="45%" align="center" valign="middle">
+  <img src="assets/linux.gif" width="100%" alt="i love linux"/>
+</td>
+<td width="55%" valign="middle">
+
+```text
+aman@yuki
+---------------------
+OS      : Linux
+Shell   : bash
+Editor  : vim
+Flow    : Yosys · OpenROAD
+Layout  : Magic · KLayout
+Vibe    : rm -rf /  (not really)
+```
+
+<img src="https://skillicons.dev/icons?i=linux,ubuntu,arch,bash,vim,git,c,py&theme=dark" alt="linux stack"/>
+
+</td>
+</tr>
+</table>
 
 <br/>
 
